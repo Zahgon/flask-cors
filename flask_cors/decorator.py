@@ -97,33 +97,6 @@ def cross_origin(*args, **kwargs):
     _options = kwargs
 
     def decorator(f):
-        LOG.debug("Enabling %s for cross_origin using options:%s", f, _options)
-
-        # If True, intercept OPTIONS requests by modifying the view function,
-        # replicating Flask's default behavior, and wrapping the response with
-        # CORS headers.
-        #
-        # If f.provide_automatic_options is unset or True, Flask's route
-        # decorator (which is actually wraps the function object we return)
-        # intercepts OPTIONS handling, and requests will not have CORS headers
-        if _options.get("automatic_options", True):
-            f.required_methods = getattr(f, "required_methods", set())
-            f.required_methods.add("OPTIONS")
-            f.provide_automatic_options = False
-
-        def wrapped_function(*args, **kwargs):
-            # Handle setting of Flask-Cors parameters
-            options = get_cors_options(current_app, _options)
-
-            if options.get("automatic_options") and request.method == "OPTIONS":
-                resp = current_app.make_default_options_response()
-            else:
-                resp = make_response(f(*args, **kwargs))
-
-            set_cors_headers(resp, options)
-            setattr(resp, FLASK_CORS_EVALUATED, True)
-            return resp
-
-        return update_wrapper(wrapped_function, f)
+        pass
 
     return decorator
